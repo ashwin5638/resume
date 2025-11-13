@@ -1,6 +1,6 @@
 import { useResume } from "../../context/ResumeContext";
 
-export default function TemplateClassic() {
+const TemplateClassic = ()  => {
   const { resume } = useResume();
 
   const s = {
@@ -12,7 +12,7 @@ export default function TemplateClassic() {
       background: "#fff",
       border: "1px solid #ddd",
       borderRadius: "8px",
-      fontFamily: "Georgia, serif",
+      fontFamily: "Georgia, serif", // Using a serif font like your template
       color: "#111",
       lineHeight: 1.5
     },
@@ -56,13 +56,18 @@ export default function TemplateClassic() {
       border: "1px solid #aaa",
       borderRadius: "4px"
     },
-    expRole: { fontWeight: "600", fontSize: "16px" },
-    expCompany: { fontSize: "15px", color: "#444" },
+    // Styles for Project/Experience items
+    expRole: { fontWeight: "700", fontSize: "16px" }, // Bolder, like project title
+    expCompany: { fontSize: "15px", color: "#444", fontStyle: "italic" }, // Subtitle/company
     expDates: { fontSize: "13px", color: "#777", marginBottom: "6px" },
-    bullet: { marginLeft: "20px", fontSize: "14px" },
-    eduDegree: { fontWeight: "600", fontSize: "15px" },
-    eduInst: { fontSize: "14px", color: "#444" },
-    eduYear: { fontSize: "13px", color: "#777" }
+    bullet: { marginLeft: "20px", fontSize: "14px", margin: "4px 0" }, // Added vertical margin
+    
+    // Styles for Education/Certificate/Achievement items
+    itemTitle: { fontWeight: "600", fontSize: "15px" },
+    itemSubtitle: { fontSize: "14px", color: "#444" },
+    itemDescription: { fontSize: "14px", color: "#444" },
+    itemYear: { fontSize: "13px", color: "#777", marginLeft: "700px" },
+    itemSubtitle1: { display: "flex", flexDirection: "row" },
   };
 
   return (
@@ -81,6 +86,22 @@ export default function TemplateClassic() {
         </p>
       )}
 
+        {/* Education */}
+      {resume.education.length > 0 && (
+        <>
+          <div style={s.sectionTitle}>Education</div>
+          {resume.education.map((edu, i) => (
+            <div key={i} style={{ marginTop: "10px" }}>
+              <div style={s.itemTitle}>{edu.degree}</div>
+              <div style={s.itemSubtitle1}>
+              <div style={s.itemSubtitle}>{edu.institution}</div>
+              <div style={s.itemYear}>{edu.year}</div></div>
+            </div>
+          ))}
+        </>
+      )}
+
+
       {/* Skills */}
       {resume.skills.length > 0 && (
         <>
@@ -93,17 +114,16 @@ export default function TemplateClassic() {
         </>
       )}
 
-      {/* Experience */}
+      {/* Experience (Styled as "Projects" from your doc) */}
       {resume.experience.length > 0 && (
         <>
-          <div style={s.sectionTitle}>Experience</div>
+          {/* Title changed to PROJECTS to match doc */}
+          <div style={s.sectionTitle}>Projects</div> 
           {resume.experience.map((exp, i) => (
             <div key={i} style={{ marginTop: "12px" }}>
-              <div style={s.expRole}>{exp.role}</div>
-              <div style={s.expCompany}>{exp.company}</div>
-              <div style={s.expDates}>
-                {exp.startDate} – {exp.endDate}
-              </div>
+              <div style={s.expRole}>{exp.role}</div> {/* Project Name */}
+              <div style={s.expCompany}>{exp.company}</div> {/* Project Subtitle */}
+           
               {exp.bullets?.map((b, j) => (
                 <div style={s.bullet} key={j}>• {b}</div>
               ))}
@@ -112,15 +132,30 @@ export default function TemplateClassic() {
         </>
       )}
 
-      {/* Education */}
-      {resume.education.length > 0 && (
+    
+      {/* --- NEW SECTIONS --- */}
+
+      {/* Certificates */}
+      {resume.certificates?.length > 0 && (
         <>
-          <div style={s.sectionTitle}>Education</div>
-          {resume.education.map((edu, i) => (
+          <div style={s.sectionTitle}>Certificates</div>
+          {resume.certificates.map((cert, i) => (
             <div key={i} style={{ marginTop: "10px" }}>
-              <div style={s.eduDegree}>{edu.degree}</div>
-              <div style={s.eduInst}>{edu.institution}</div>
-              <div style={s.eduYear}>{edu.year}</div>
+              <div style={s.itemTitle}>{cert.name}</div>
+              <div style={s.itemDescription}>{cert.description}</div>
+            </div>
+          ))}
+        </>
+      )}
+
+      {/* Achievements */}
+      {resume.achievements?.length > 0 && (
+        <>
+          <div style={s.sectionTitle}>Achievements</div>
+          {resume.achievements.map((ach, i) => (
+            <div key={i} style={{ marginTop: "10px" }}>
+              <div style={s.itemTitle}>{ach.name}</div>
+              <div style={s.itemDescription}>{ach.description}</div>
             </div>
           ))}
         </>
@@ -128,3 +163,6 @@ export default function TemplateClassic() {
     </div>
   );
 }
+
+
+export default TemplateClassic;

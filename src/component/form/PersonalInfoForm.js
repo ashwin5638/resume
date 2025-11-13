@@ -21,7 +21,8 @@ export default function PersonalInfoForm() {
       borderRadius: "10px",
       border: "1px solid #e0e0e0",
       width: "100%",
-      maxWidth: "500px"
+      maxWidth: "600px",
+      marginLeft: "100px",
     },
     title: {
       fontSize: "20px",

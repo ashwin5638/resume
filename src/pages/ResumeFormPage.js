@@ -1,7 +1,13 @@
-import PersonalInfoForm from '../component/form/PersonalInfoForm'
-import EducationForm from '../component/form/EducationForm'
+// 1. Import 'Link' from react-router-dom
+import { Link } from "react-router-dom";
+import PersonalInfoForm from '../component/form/PersonalInfoForm';
+import EducationForm from '../component/form/EducationForm';
 import ExperienceForm from '../component/form/ExperienceForm';
 import SkillsForm from "../component/form/SkillsForm";
+import ProjectsForm from "../component/form/ProjectsForm";
+import CertificatesForm from "../component/form/CertificatesForm";
+import AchievementsForm from "../component/form/AchievementsForm";
+
 
 export default function ResumeFormPage() {
 
@@ -12,7 +18,8 @@ export default function ResumeFormPage() {
       gap: "20px",
       padding: "30px",
       maxWidth: "900px",
-      margin: "0 auto"
+      // FIX: Centered the form container
+      margin: "0 auto" 
     },
     previewButton: {
       marginTop: "20px",
@@ -23,19 +30,30 @@ export default function ResumeFormPage() {
       textDecoration: "none",
       textAlign: "center",
       width: "fit-content"
+    },
+    headbuilder:{
+      // FIX: Centered the title
+      textAlign: "center",
+      margin: "20px 0"
     }
   };
 
   return (
-    <div style={styles.container}>
-      <PersonalInfoForm />
-      <EducationForm />
-      <ExperienceForm />
-      <SkillsForm />
+    <div>
+      <h1 style={styles.headbuilder}>Resume Builder</h1>
+      <div style={styles.container}>
+        <PersonalInfoForm />
+        <EducationForm />
+        <SkillsForm />
+        <ProjectsForm/>
+        <ExperienceForm />
+        <CertificatesForm />
+        <AchievementsForm />
 
-      <a href="/preview" style={styles.previewButton}>
-        Preview Resume →
-      </a>
+        <Link to="/preview" style={styles.previewButton}>
+          Preview Resume →
+        </Link>
+      </div>
     </div>
   );
 }

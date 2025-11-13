@@ -4,24 +4,32 @@ import { PDFDownloadLink, Page, Text, View, Document, StyleSheet } from "@react-
 const ExportToPDF = () => {
   const { resume } = useResume();
 
+
   const styles = StyleSheet.create({
     page: {
       padding: 30,
       fontSize: 11,
-      fontFamily: "Helvetica"
+      fontFamily: "Helvetica" // Default font
     },
-    name: { fontSize: 20, fontWeight: "bold" },
+    
+    name: { fontSize: 20, fontFamily: "Helvetica-Bold" },
     title: { fontSize: 12, marginBottom: 10, color: "#555" },
     sectionTitle: {
       marginTop: 12,
       fontSize: 13,
-      fontWeight: "bold",
+      fontFamily: "Helvetica-Bold",
       borderBottom: "1px solid #000",
       marginBottom: 4,
       paddingBottom: 2
     },
-    bullet: { marginLeft: 12 }
+    bullet: { marginLeft: 12, marginTop: 2 },
+    itemContainer: { marginBottom: 5, marginTop: 4 },
+    itemTitle: { fontFamily: "Helvetica-Bold", fontSize: 11 },
+    itemSubtitle: { color: "#444", fontStyle: "italic", fontSize: 10, marginTop: 2 },
+    itemDescription: { color: "#444", fontSize: 10, marginTop: 2 },
+    itemYear: { color: "#555", fontSize: 10, marginTop: 2 }
   });
+
 
   const PDFResume = () => (
     <Document>
@@ -42,15 +50,17 @@ const ExportToPDF = () => {
           </>
         )}
 
-        {/* Experience */}
+        {/* Experience (as "Projects") */}
         {resume.experience.length > 0 && (
           <>
-            <Text style={styles.sectionTitle}>Experience</Text>
+            
+            <Text style={styles.sectionTitle}>Projects</Text>
             {resume.experience.map((exp, i) => (
-              <View key={i} style={{ marginBottom: 6 }}>
-                <Text>{exp.role} — {exp.company}</Text>
-                <Text style={{ color: "#555" }}>{exp.startDate} - {exp.endDate}</Text>
-
+              <View key={i} style={styles.itemContainer}>
+              
+                <Text style={styles.itemTitle}>{exp.role}</Text>
+                <Text style={styles.itemSubtitle}>{exp.company}</Text>
+               
                 {exp.bullets?.map((b, j) => (
                   <Text key={j} style={styles.bullet}>• {b}</Text>
                 ))}
@@ -64,9 +74,37 @@ const ExportToPDF = () => {
           <>
             <Text style={styles.sectionTitle}>Education</Text>
             {resume.education.map((edu, i) => (
-              <View key={i} style={{ marginBottom: 4 }}>
-                <Text>{edu.degree} — {edu.institution}</Text>
-                <Text style={{ color: "#555" }}>{edu.year}</Text>
+              <View key={i} style={styles.itemContainer}>
+                {/* FIX: Styled to match template */}
+                <Text style={styles.itemTitle}>{edu.degree}</Text>
+                <Text style={styles.itemSubtitle}>{edu.institution}</Text>
+                <Text style={styles.itemYear}>{edu.year}</Text>
+              </View>
+            ))}
+          </>
+        )}
+
+      
+        {resume.certificates?.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>Certificates</Text>
+            {resume.certificates.map((cert, i) => (
+              <View key={i} style={styles.itemContainer}>
+                <Text style={styles.itemTitle}>{cert.name}</Text>
+                <Text style={styles.itemDescription}>{cert.description}</Text>
+              </View>
+            ))}
+          </>
+        )}
+
+       
+        {resume.achievements?.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>Achievements</Text>
+            {resume.achievements.map((ach, i) => (
+              <View key={i} style={styles.itemContainer}>
+                <Text style={styles.itemTitle}>{ach.name}</Text>
+                <Text style={styles.itemDescription}>{ach.description}</Text>
               </View>
             ))}
           </>

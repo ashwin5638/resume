@@ -1,5 +1,6 @@
+// 1. Import 'Link' from react-router-dom
+import { Link } from 'react-router-dom';
 import TemplateClassic from '../component/Templates/TemplateClassic';
-
 import ExportToPDF from '../component/Export/ExportToPDF';
 
 export default function ResumePreviewPage() {
@@ -24,7 +25,8 @@ export default function ResumePreviewPage() {
 
   return (
     <div style={styles.container}>
-      <a href="/" style={styles.backButton}>← Edit Resume</a>
+      {/* 2. Replace <a> tag with Link and href= with to= */}
+      <Link to="/" style={styles.backButton}>← Edit Resume</Link>
 
       {/* Switch template here. Choose one: */}
       <TemplateClassic />

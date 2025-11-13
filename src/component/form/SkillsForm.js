@@ -3,19 +3,21 @@ import { useResume } from "../../context/ResumeContext";
 
 
 const SkillsForm = () => {
-   const [resume, setResume] = useResume()
+   
+   const { resume, setResume } = useResume();
    const [skillInput, setSkillInput]  = useState('')
 
     const addSkill = () => {
     if (!skillInput.trim()) return;
     setResume({ ...resume, skills: [...resume.skills, skillInput.trim()] });
     setSkillInput("");
-  };
+  }
 
   const removeSkill = (index) => {
-    const updated = resume.skills.filter((_, i) => i !== index)
-    setSkillInput("");
+    const updated = resume.skills.filter((_, i) => i !== index);
+    setResume({ ...resume, skills: updated });
   }
+
 
     const styles = {
     container: {
@@ -27,8 +29,9 @@ const SkillsForm = () => {
       borderRadius: "10px",
       border: "1px solid #e0e0e0",
       width: "100%",
-      maxWidth: "500px",
-      marginTop: "20px"
+      maxWidth: "600px",
+      marginTop: "20px",
+      marginLeft: "100px",
     },
     title: {
       fontSize: "20px",
@@ -95,10 +98,12 @@ const SkillsForm = () => {
     </div>
 
     <div style={styles.skillsList}>
-        {resume.skill.map((skill, index) => (
+        {/* FIX 3: Changed resume.skill to resume.skills */}
+        {resume.skills.map((skill, index) => (
             <div key={index} style={styles.skillTag}>
                 {skill}
-                <span style={styles.addButton} onClick={() => removeSkill(index)}>x</span>
+                {/* FIX 4: Changed style from styles.addButton to styles.removeBtn */}
+                <span style={styles.removeBtn} onClick={() => removeSkill(index)}>x</span>
             </div>
         ))}
     </div>

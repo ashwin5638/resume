@@ -5,6 +5,7 @@ import ResumePreviewPage from "./pages/ResumePreviewPage";
 
 export default function App() {
   return (
+    
     <ResumeProvider>
       <BrowserRouter>
         <Routes>

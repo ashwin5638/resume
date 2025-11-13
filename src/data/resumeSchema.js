@@ -5,11 +5,11 @@ export const resumeInitialData = {
     email: "",
     phone: "",
     location: "",
-    summary: "" // short positioning statement — not a biography
+    summary: "" 
   },
 
   skills: [
-    // e.g., "React", "Figma", "Strategic Roadmapping"
+    
   ],
 
   experience: [
@@ -22,5 +22,14 @@ export const resumeInitialData = {
 
   education: [
    
+  ],
+
+  // FIX: Added new sections to match your template
+  certificates: [
+    // { name: "", description: "" }
+  ],
+
+  achievements: [
+    // { name: "", description: "" }
   ]
 };

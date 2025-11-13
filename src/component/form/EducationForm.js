@@ -30,8 +30,9 @@ const EducationForm = () => {
       borderRadius: "10px",
       border: "1px solid #e0e0e0",
       width: "100%",
-      maxWidth: "500px",
-      marginTop: "20px"
+      maxWidth: "600px",
+      marginTop: "20px",
+      marginLeft: "100px",
     },
     title: {
       fontSize: "20px",
@@ -50,6 +51,7 @@ const EducationForm = () => {
       fontSize: "14px",
       outline: "none"
     },
+     
     addButton: {
       padding: "10px",
       borderRadius: "6px",

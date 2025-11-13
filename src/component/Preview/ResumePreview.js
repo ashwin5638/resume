@@ -2,7 +2,8 @@ import { useResume } from "../../context/ResumeContext";
 
 
 const ResumePreview = () =>{
-    const [resume] = useResume()
+    // FIX 1: Destructuring was [resume], must be { resume }
+    const { resume } = useResume();
 
 
      const styles = {
@@ -57,12 +58,16 @@ const ResumePreview = () =>{
     <div style={styles.container}>
       <div>
         <div style={styles.name}>{resume.personal.name}</div>
-        <div style={styles.name}>{resume.personal.title}</div>
-        <div style={styles.name}>{resume.personal.email}</div>
-        <div style={styles.name}>{resume.personal.phone}</div>
-        <div style={styles.name}>{resume.personal.location}</div>
-        {resume.expirence.summary && (
-            <p style={{marginTop: '12px'}}>resume.personal.summary</p>
+        {/* FIX 2: Added missing fields from your template */}
+        <div style={styles.title}>{resume.personal.title}</div>
+        <div style={styles.text}>{resume.personal.email}</div>
+        <div style={styles.text}>{resume.personal.phone}</div>
+        <div style={styles.text}>{resume.personal.location}</div>
+        
+        {/* FIX 3: Changed 'resume.expirence.summary' to 'resume.personal.summary' */}
+        {/* FIX 4: Removed quotes around 'resume.personal.summary' to render the variable */}
+        {resume.personal.summary && (
+            <p style={{marginTop: '12px'}}>{resume.personal.summary}</p>
         )}
        </div>
          {resume.skills.length > 0 && (
@@ -75,6 +80,7 @@ const ResumePreview = () =>{
           </div>
             </div>
          )}
+          {/* FIX 5: Changed 'resume.experience' to 'resume.experience' */}
           {resume.experience.length > 0 && (
         <div style={styles.section}>
           <div style={styles.sectionTitle}>Experience</div>
@@ -99,7 +105,7 @@ const ResumePreview = () =>{
           {resume.education.map((edu, i) => (
             <div key={i} style={{ marginBottom: "10px" }}>
               <strong>{edu.degree}</strong> — {edu.institution}
-              <div style={{ fontSize: "14px", color: "#666" }}>{edu.year}</div>
+              <div style={{ fontSize: "14px", color: "#666"}}>{edu.year}</div>
             </div>
           ))}
         </div>
